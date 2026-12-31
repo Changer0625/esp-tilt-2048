@@ -6,6 +6,7 @@ local_config.h
 *.key
 
 # Original coursework, local media, and build products.
+/原專案/
 *.docx
 *.pdf
 build/

@@ -1,6 +1,6 @@
 # 體感 2048｜ESP8266 × ESP32
 
-**撰寫日期：2023/01/12**（原專題日期標註）。本 repo 是依原 MicroPython 期末專題重新整理的 Arduino C++ 版本，並非 2023 年的原始碼存檔。
+**撰寫日期：2023/01/12**（原專題日期標註）。本 repo 收錄原 MicroPython 專題的去識別化封存，以及後來改寫的 Arduino C++ 版本。下文的編譯、接線及遊玩步驟適用於 Arduino 版；原版的接線和流程另見[原專題筆記](legacy/micropython/README.md)。
 
 ESP8266 負責 4×4 棋盤、合併、計分和 OLED 顯示；ESP32 讀取 MPU6050 的加速度，將傾斜方向透過三條 GPIO 線傳給 ESP8266。不設定 Wi-Fi 也能玩。可選擇在區網內把結算分數傳給 ESP32，由序列埠顯示。此版不包含原報告的 IFTTT／LINE 通知。
 
@@ -8,6 +8,7 @@ ESP8266 負責 4×4 棋盤、合併、計分和 OLED 顯示；ESP32 讀取 MPU60
 
 - [`esp8266_game/esp8266_game.ino`](esp8266_game/esp8266_game.ino)：遊戲與 SSD1306 顯示。
 - [`esp32_controller/esp32_controller.ino`](esp32_controller/esp32_controller.ino)：MPU6050 方向判定、GPIO 輸出及選用的區網收分。
+- [`legacy/micropython/`](legacy/micropython/README.md)：原始雙板入口（去識別化）、材料、接線、操作流程與版本差異。想重現專題歷史時看這裡；新燒錄建議使用兩份 Arduino sketch。
 
 ## 材料與接線
 
