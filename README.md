@@ -8,7 +8,7 @@
 
 ![體感 2048 系統架構、雙板訊號與遊戲流程](docs/architecture.png)
 
-依原期末報告的程式流程圖與手繪接線圖重繪。[查看 SVG 原圖](docs/architecture.svg)
+[查看 SVG 架構圖](docs/architecture.svg)
 
 ## 程式入口
 
@@ -41,7 +41,7 @@
 
 ## 實機成果
 
-原期末報告的 [實機照片與 IFTTT 通知](docs/photos/README.md) 包含硬體、OLED 開機與遊戲畫面、四向操作及結算結果。
+[實機照片與 IFTTT 通知](docs/photos/README.md) 包含硬體、OLED 開機與遊戲畫面、四向操作及結算結果。
 
 [<img src="docs/photos/01-hardware-and-connection.jpg" width="220" alt="實機硬體與開機畫面">](docs/photos/README.md)
 [<img src="docs/photos/04-gameplay.jpg" width="220" alt="OLED 遊戲中的 4×4 棋盤">](docs/photos/README.md)
