@@ -4,6 +4,12 @@
 
 用傾斜代替鍵盤玩 2048。ESP8266 負責棋盤、計分與 OLED 顯示；ESP32 讀取 MPU6050、透過 GPIO 傳送方向，並在結算時接收 ESP8266 傳來的分數。這是原專題的 MicroPython 版本，程式中的真實網路設定已替換。
 
+## 系統架構
+
+![體感 2048 系統架構、雙板訊號與遊戲流程](docs/architecture.png)
+
+依原期末報告的程式流程圖與手繪接線圖重繪。[查看 SVG 原圖](docs/architecture.svg)
+
 ## 程式入口
 
 - [`esp8266/main.py`](esp8266/main.py)：遊戲、SSD1306 顯示、方向輸入及區網傳分。對應原始檔 `ESP8266/main013.py`。
@@ -33,6 +39,11 @@
 
 原專題曾以 IFTTT／LINE 通知分數；本 repo 已移除金鑰，預設不呼叫 Webhook。區網收分介面沒有加密或驗證，不要將 80 埠轉發到公網。
 
-## 驗證範圍
+## 實機成果
 
-兩份入口均通過 `mpy-cross` 編譯，尚未重新用實體板驗證。原程式使用固定的傾斜校正值，Wi-Fi 連線與收分也可能阻塞；實測時請分別確認 OLED、四向操作、遊戲結算、區網傳分和返回歡迎畫面。原始 Word／PDF 與本機 `原專案` 資料夾未上傳。
+原期末報告的 [實機照片與 IFTTT 通知](docs/photos/README.md) 包含硬體、OLED 開機與遊戲畫面、四向操作及結算結果。
+
+[<img src="docs/photos/01-hardware-and-connection.jpg" width="250" alt="實機硬體與開機畫面">](docs/photos/README.md)
+[<img src="docs/photos/10-game-over.jpg" width="250" alt="OLED 遊戲結算畫面">](docs/photos/README.md)
+
+![原專題的 IFTTT／LINE Notify 通知，分數 7920](docs/photos/11-ifttt-line-notify.jpg)
