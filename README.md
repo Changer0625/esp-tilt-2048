@@ -35,10 +35,10 @@ ESP8266 負責 4×4 棋盤、合併、計分和 OLED 顯示；ESP32 讀取 MPU60
 
 ## 選用：區域網路回傳分數
 
-在兩個 sketch 的資料夾各自建立 `local_config.h`，填入同一個受信任區網的資料：
+在兩個 sketch 的資料夾各自建立 `local_config.h`。以下是假資料；只在本機把它們換成同一個受信任 Wi-Fi 網路的名稱（SSID）與密碼：
 
 ```cpp
-#define TILT_WIFI_SSID "YOUR_WIFI_SSID"
+#define TILT_WIFI_SSID "Example-WiFi"
 #define TILT_WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
 ```
 
