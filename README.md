@@ -1,5 +1,7 @@
 # 體感 2048｜MicroPython
 
+[English](README.en.md)
+
 **撰寫日期：2023/01/12** · Python 物聯網實作期末專題
 
 用傾斜代替鍵盤玩 2048。ESP8266 負責棋盤、計分與 OLED 顯示；ESP32 讀取 MPU6050、透過 GPIO 傳送方向，並在結算時接收 ESP8266 傳來的分數。這是原專題的 MicroPython 版本，程式中的真實網路設定已替換。
