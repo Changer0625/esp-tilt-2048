@@ -8,9 +8,9 @@ Play 2048 by tilting the controller instead of using a keyboard. The ESP8266 run
 
 ## System architecture
 
-![System architecture and game flow for Tilt 2048](docs/architecture.png)
+![System architecture and game flow for Tilt 2048](docs/architecture.en.png)
 
-[View the SVG diagram](docs/architecture.svg)
+[View the SVG diagram](docs/architecture.en.svg)
 
 The ESP32 reads the MPU6050 over I²C and sends the direction to the ESP8266 over three GPIO lines. The ESP8266 drives the SSD1306 over I²C. At game over, it signals the ESP32 over a separate GPIO line, then sends the score in an HTTP request over Wi-Fi.
 

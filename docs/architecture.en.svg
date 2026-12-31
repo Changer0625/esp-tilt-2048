@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="772" viewBox="0 0 1280 772" role="img" aria-labelledby="title desc">
+  <title id="title">Tilt 2048: MicroPython system architecture</title>
+  <desc id="desc">The ESP32 reads the MPU6050 and sends tilt directions to the ESP8266 over three GPIO lines. The ESP8266 updates the OLED. At game over it signals the ESP32 via GPIO, then sends the score over local HTTP. IFTTT and LINE Notify are part of the historical notification flow and are disabled by default.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#192741" stroke-width="1"/></pattern>
+    <marker id="cyan" viewBox="0 0 10 10" markerWidth="3.5" markerHeight="3.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#67e8f9"/></marker>
+    <marker id="gold" viewBox="0 0 10 10" markerWidth="3.5" markerHeight="3.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#fcd34d"/></marker>
+    <marker id="violet" viewBox="0 0 10 10" markerWidth="3.5" markerHeight="3.5" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c4b5fd"/></marker>
+    <style>
+      text { font-family: 'DejaVu Sans',sans-serif; fill:#f1f5f9; }
+      .heading {font-size:40px;font-weight:700} .eyebrow {font-size:15px;letter-spacing:2px;fill:#67e8f9;font-weight:700}
+      .sub {font-size:17px;fill:#bac9db} .section {font-size:20px;fill:#a5f3fc;font-weight:700}
+      .node {fill:#111e32;stroke:#375470;stroke-width:1.5} .board {fill:#0f283b;stroke:#4695ab;stroke-width:2}
+      .name {font-size:25px;font-weight:700} .small {font-size:16px;fill:#bac9db} .wire {font-size:16px;fill:#a5f3fc;font-weight:700}
+      .back {font-size:17px;fill:#fde68a;font-weight:700} .foot {font-size:14px;fill:#aab8cc}
+      .history {font-size:16px;fill:#ddd6fe} .step {font-size:18px;font-weight:700}
+      .cyan {fill:none;stroke:#67e8f9;stroke-width:3;marker-end:url(#cyan)}
+      .gold {fill:none;stroke:#fcd34d;stroke-width:3;marker-end:url(#gold)}
+    </style>
+  </defs>
+  <rect width="1280" height="772" rx="28" fill="#081120"/>
+  <rect width="1280" height="772" rx="28" fill="url(#grid)"/>
+  <g>
+    <text x="48" y="53" class="eyebrow">2048 / MICROPYTHON</text>
+    <text x="48" y="104" class="heading">Tilt 2048 system architecture</text>
+    <text x="48" y="138" class="sub">Two boards, GPIO tilt controls, and score reporting over Wi-Fi</text>
+  </g>
+  <rect x="36" y="164" width="1208" height="354" rx="18" fill="#0c1829" stroke="#2d4662"/>
+  <text x="58" y="202" class="section">01  Hardware &amp; data flow</text>
+  <g text-anchor="middle">
+    <rect x="58" y="259" width="168" height="110" rx="10" class="node"/>
+    <rect x="308" y="232" width="220" height="164" rx="12" class="board"/>
+    <rect x="752" y="232" width="220" height="164" rx="12" class="board"/>
+    <rect x="1054" y="259" width="168" height="110" rx="10" class="node"/>
+    <text x="142" y="306" class="name">MPU6050</text><text x="142" y="335" class="small">Accelerometer</text>
+    <text x="418" y="279" class="name">ESP32</text><text x="418" y="315" class="small">Read sensor, detect tilt</text><text x="418" y="344" class="small">Receive score over HTTP</text>
+    <text x="862" y="279" class="name">ESP8266</text><text x="862" y="315" class="small">Move, merge, and score</text><text x="862" y="344" class="small">Draw board, send score</text>
+    <text x="1138" y="306" class="name">SSD1306</text><text x="1138" y="335" class="small">128 × 64 OLED</text>
+    <path d="M226 314H302" class="cyan"/><text x="266" y="300" class="wire">I²C</text>
+    <path d="M972 314H1048" class="cyan"/><text x="1013" y="300" class="wire">I²C</text>
+    <path d="M528 309H746" class="cyan"/>
+    <text x="640" y="277" class="wire">GPIO: valid + direction</text><text x="640" y="336" class="foot">19 / 18 / 5 → 14 / 12 / 13</text>
+    <path d="M862 396V454H418V402" class="gold"/>
+    <text x="640" y="440" class="back">First: GPIO0 → GPIO34 signals game over</text>
+    <text x="640" y="482" class="small">Then: send HTTP GET /?score=&lt;score&gt; over Wi-Fi</text>
+  </g>
+  <rect x="36" y="536" width="1208" height="197" rx="18" fill="#0c1829" stroke="#2d4662"/>
+  <text x="58" y="572" class="section">02  Game flow</text>
+  <g text-anchor="middle">
+    <rect x="58" y="597" width="190" height="66" rx="10" class="node"/>
+    <rect x="282" y="597" width="190" height="66" rx="10" class="node"/>
+    <rect x="506" y="597" width="238" height="66" rx="10" class="board"/>
+    <rect x="778" y="597" width="190" height="66" rx="10" class="node"/>
+    <rect x="1002" y="597" width="220" height="66" rx="10" class="node"/>
+    <path d="M248 630H277" class="cyan"/><path d="M472 630H501" class="cyan"/>
+    <path d="M744 630H773" class="cyan"/><path d="M968 630H997" class="cyan"/>
+    <text x="153" y="624" class="step">Connect to Wi-Fi</text><text x="153" y="648" class="foot">Show waiting screen</text>
+    <text x="377" y="624" class="step">Welcome screen</text><text x="377" y="648" class="foot">Tilt back twice to start</text>
+    <text x="625" y="624" class="step">Tilt in four directions</text><text x="625" y="648" class="foot">Move, merge, and spawn tiles</text>
+    <text x="873" y="624" class="step">No moves left</text><text x="873" y="648" class="foot">Send and display score</text>
+    <text x="1112" y="624" class="step">Tilt forward twice</text><text x="1112" y="648" class="foot">Back to welcome screen</text>
+    <path d="M58 696H107" fill="none" stroke="#c4b5fd" stroke-dasharray="6 4" stroke-width="3" marker-end="url(#violet)"/>
+    <text x="120" y="702" text-anchor="start" class="history">Historical notifications: ESP32 → IFTTT → LINE Notify (disabled by default)</text>
+  </g>
+</svg>
