@@ -1,0 +1,17 @@
+# Local settings and credentials (never commit).
+local_config.h
+.env
+.env.*
+*.pem
+*.key
+
+# Original coursework, local media, and build products.
+*.docx
+*.pdf
+build/
+*.elf
+*.bin
+*.hex
+*.map
+__pycache__/
+.DS_Store
