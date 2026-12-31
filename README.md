@@ -43,7 +43,8 @@
 
 原期末報告的 [實機照片與 IFTTT 通知](docs/photos/README.md) 包含硬體、OLED 開機與遊戲畫面、四向操作及結算結果。
 
-[<img src="docs/photos/01-hardware-and-connection.jpg" width="250" alt="實機硬體與開機畫面">](docs/photos/README.md)
-[<img src="docs/photos/10-game-over.jpg" width="250" alt="OLED 遊戲結算畫面">](docs/photos/README.md)
+[<img src="docs/photos/01-hardware-and-connection.jpg" width="220" alt="實機硬體與開機畫面">](docs/photos/README.md)
+[<img src="docs/photos/04-gameplay.jpg" width="220" alt="OLED 遊戲中的 4×4 棋盤">](docs/photos/README.md)
+[<img src="docs/photos/10-game-over.jpg" width="220" alt="OLED 遊戲結算畫面">](docs/photos/README.md)
 
 ![原專題的 IFTTT／LINE Notify 通知，分數 7920](docs/photos/11-ifttt-line-notify.jpg)
